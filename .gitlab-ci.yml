@@ -6,13 +6,17 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "web"'
 
 default:
-  tags: [public-runner-docker]
+  tags: [public-runner-docker, $RUNNER_TRUST]
 
 stages:
   - test
   - package
   - container
   - compatibility
+
+variables:
+  # Runner pool for unprotected refs; protected refs get RUNNER_TRUST=trusted from the protected instance variable
+  RUNNER_TRUST: "untrusted"
 
 .standard-job:
   rules:
